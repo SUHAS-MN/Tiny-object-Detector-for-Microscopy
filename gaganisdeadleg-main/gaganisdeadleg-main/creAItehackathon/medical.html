@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>creAIte | Medical Diagnostic Portal</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+
+    <style>
+        
+        /* --- MEDICAL PAGE SPECIFIC STYLES --- */
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #ffffff;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .medical-container {
+            width: 100%;
+        }
+
+        .medical-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 80px; /* Space for Navigation */
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            padding: 50px;
+            border-radius: 40px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            transition: border 0.3s ease;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* Selection Grid */
+        .sample-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .sample-box {
+            padding: 35px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .sample-box:hover, .sample-box.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Form Elements */
+        .form-container {
+            text-align: left;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 12px 0;
+            color: #fff;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: 0.4s;
+        }
+
+        .input-group input:focus ~ .line {
+            background: #fff;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            padding: 50px 20px;
+            border-radius: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .upload-zone:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 18px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scanner Effect */
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            box-shadow: 0 0 20px #fff;
+            display: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="dynamic-island">
+        <div class="nav-content">
+            <div class="logo">creAIte</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Choose-profession ▾</a>
+                    <ul class="submenu">
+                        <li><a href="medical.html">Medical</a></li>
+                        <li><a href="#">Criminology</a></li>
+                        <li><a href="#">Maintenance Assessment</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="medical-container">
+        
+        <section class="medical-section" id="selection-screen">
+            <div class="glass-card">
+                <h2 class="title">Medical Diagnostic</h2>
+                <p class="subtitle">Select sample type to unlock AI scanning portal.</p>
+                <div class="sample-grid">
+                    <div class="sample-box" data-type="Blood">Blood</div>
+                    <div class="sample-box" data-type="Urine">Urine</div>
+                    <div class="sample-box" data-type="Stool">Stool</div>
+                    <div class="sample-box" data-type="Mucous">Mucous</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="medical-section" id="form-screen" style="display: none; opacity: 0;">
+            <div class="glass-card">
+                <h2 class="title">Upload <span id="sample-type-display">Sample</span></h2>
+                <p class="subtitle">Provide patient identity and digital sample file.</p>
+                
+                <div class="form-container">
+                    <div class="input-group">
+                        <input type="text" id="patient-name" placeholder="Patient Full Name" required>
+                        <div class="line"></div>
+                    </div>
+
+                    <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+                        <p id="file-status">Drop <span id="inner-type">Sample</span> File Here</p>
+                        <input type="file" id="file-input" hidden>
+                    </div>
+
+                    <button class="action-btn" id="analyze-trigger">Initialize Analysis</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="medical-section" id="output-screen" style="display: none; opacity: 0;">
+            <div class="glass-card" style="position: relative; overflow: hidden;">
+                <div class="scanner-line" id="scanner"></div>
+                <h2 class="title">Analysis Result</h2>
+                <div id="result-content" style="margin-top: 20px; line-height: 1.6;">
+                    <p style="color: rgba(255,255,255,0.5);">Awaiting System Process...</p>
+                </div>
+                <button class="action-btn" style="margin-top: 30px; background: rgba(255,255,255,0.1); color: #fff;" onclick="window.location.reload()">New Scan</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+
+    <script>
+        // currentFormId = data.id; // ✅ correct        // Initialize GSAP Plugin
+        gsap.registerPlugin(ScrollToPlugin);
+
+        const boxes = document.querySelectorAll('.sample-box');
+        const formScreen = document.getElementById('form-screen');
+        const outputScreen = document.getElementById('output-screen');
+
+        // --- PHASE 1: SELECTION TO FORM ---
+        boxes.forEach(box => {
+            box.addEventListener('click', () => {
+                // Highlight Selection
+                boxes.forEach(b => b.classList.remove('active'));
+                box.classList.add('active');
+
+                const type = box.getAttribute('data-type');
+                document.getElementById('sample-type-display').innerText = type;
+                document.getElementById('inner-type').innerText = type;
+
+                // Unlock the Section in DOM
+                formScreen.style.display = 'flex';
+
+                // Smooth Scroll to Form
+                gsap.to(window, {
+                    scrollTo: "#form-screen",
+                    duration: 1.2,
+                    ease: "power4.inOut",
+                    onStart: () => {
+                        gsap.to(formScreen, { opacity: 1, duration: 0.8 });
+                    }
+                });
+
+                // Stagger animate form elements
+                gsap.from("#form-screen .glass-card > *", {
+                    y: 30,
+                    opacity: 0,
+                    stagger: 0.1,
+                    duration: 0.8,
+                    delay: 0.5
+                });
+            });
+        });
+        currentFormId = data.id; // ✅ correct
+        // --- PHASE 2: FORM TO OUTPUT ---
+        // document.getElementById('analyze-trigger').onclick = () => {
+        //     const patientName = document.getElementById('patient-name').value || "Guest";
+            
+        //     outputScreen.style.display = 'flex';
+
+        //     gsap.to(window, {
+        //         scrollTo: "#output-screen",
+        //         duration: 1.2,
+        //         ease: "power3.inOut",
+        //         onStart: () => {
+        //             gsap.to(outputScreen, { opacity: 1, duration: 0.8 });
+        //         },
+        //         onComplete: () => {
+        //             runMedicalScan(patientName);
+        //         }
+        //     });
+        // };
+        let currentFormId = null;
+
+// --- PHASE 2: FORM TO OUTPUT ---
+document.getElementById('analyze-trigger').onclick = async () => {
+    const name = document.getElementById('patient-name').value || "Guest";
+    const fileInput = document.getElementById('file-input');
+    const category = document.getElementById('sample-type-display').innerText.toLowerCase();
+
+    if (!fileInput.files.length) {
+        alert("Please upload a file");
+        return;
+    }
+
+    const file = fileInput.files[0];
+
+    // 🔥 Convert file → base64
+    const toBase64 = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+    });
+
+    try {
+        const base64Image = await toBase64(file);
+
+        const payload = {
+            catogary: category,
+            name: name,
+            image: base64Image
+        };
+
+        console.log("Sending:", payload); // DEBUG
+
+        const res = await fetch("http://localhost:3000/api/v1/form", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        console.log("Response:", data); // DEBUG
+
+        if (!data.id) {
+            alert("Backend didn't return ID");
+            return;
+        }
+
+        currentFormId = data.id;
+
+        // Show output screen
+        outputScreen.style.display = 'flex';
+
+        gsap.to(window, {
+            scrollTo: "#output-screen",
+            duration: 1.2,
+            ease: "power3.inOut",
+            onStart: () => {
+                gsap.to(outputScreen, { opacity: 1, duration: 0.8 });
+            },
+            onComplete: () => {
+                runMedicalScan();
+            }
+        });
+
+    } catch (err) {
+        console.error(err);
+        alert("Error sending data");
+    }
+};
+
+        // --- PHASE 3: SCANNING ANIMATION & RESULTS ---
+        // function runMedicalScan(name) {
+        //     const scanner = document.getElementById('scanner');
+        //     const resultBox = document.getElementById('result-content');
+        //     scanner.style.display = 'block';
+
+        //     // Scanner Loop
+        //     gsap.to(scanner, {
+        //         y: 400,
+        //         duration: 1.5,
+        //         repeat: 3,
+        //         yoyo: true,
+        //         ease: "linear"
+        //     });
+
+        //     // Delay for Result
+        //     setTimeout(() => {
+        //         scanner.style.display = 'none';
+        //         resultBox.innerHTML = `
+        //             <div style="color: #00ffcc; font-weight: 700; font-size: 18px;">SCAN COMPLETE</div>
+        //             <p>Patient: <strong>${name}</strong></p>
+        //             <p style="color: rgba(255,255,255,0.6);">AI has detected optimal parameters. No immediate anomalies found within the digital sample provided.</p>
+        //         `;
+        //         gsap.from(resultBox, { opacity: 0, scale: 0.9, duration: 0.5 });
+        //     }, 4600);
+        // }
+    function runMedicalScan() {
+    const scanner = document.getElementById('scanner');
+    const resultBox = document.getElementById('result-content');
+
+    scanner.style.display = 'block';
+
+    gsap.to(scanner, {
+        y: 400,
+        duration: 1.5,
+        repeat: -1,
+        yoyo: true,
+        ease: "linear"
+    });
+
+    const interval = setInterval(async () => {
+        try {
+            const res = await fetch(`http://localhost:3000/api/v1/form/${currentFormId}`);
+            const data = await res.json();
+
+            console.log("Polling:", data); // DEBUG
+
+            if (data.status === "completed") {
+                clearInterval(interval);
+                scanner.style.display = 'none';
+
+                const result = data.mlResult;
+
+                resultBox.innerHTML = `
+                    <div style="color: #00ffcc; font-weight: 700; font-size: 18px;">SCAN COMPLETE</div>
+                    <p><strong>RBC:</strong> ${result.RBC}</p>
+                    <p><strong>WBC:</strong> ${result.WBC}</p>
+                    <p><strong>Platelets:</strong> ${result.Platelets}</p>
+                    <p><strong>Total:</strong> ${result.Total}</p>
+                    <p><strong>State:</strong> ${result.State}</p>
+                    <p><strong>Diagnosis:</strong> ${result.Diagnosis}</p>
+                `;
+
+                if (result.annotated_image_base64) {
+                    const img = document.createElement("img");
+                    img.src = `data:image/png;base64,${result.annotated_image_base64}`;
+                    img.style.width = "100%";
+                    img.style.marginTop = "15px";
+                    resultBox.appendChild(img);
+                }
+
+                gsap.from(resultBox, { opacity: 0, scale: 0.9, duration: 0.5 });
+            }
+
+        } catch (err) {
+            console.error("Polling error:", err);
+        }
+    }, 2000);
+} // every 2 sec
+
+
+        // Handle file name update
+        document.getElementById('file-input').onchange = function() {
+            if(this.files.length > 0) {
+                document.getElementById('file-status').innerText = "File: " + this.files[0].name;
+                document.getElementById('file-status').style.color = "#fff";
+            }
+        };
+    </script>
+</body>
+</html>

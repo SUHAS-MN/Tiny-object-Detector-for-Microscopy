@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>creAIte | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <nav class="dynamic-island">
+        <div class="nav-content">
+            <div class="logo">creAIte</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Choose-profession ▾</a>
+                    <ul class="submenu">
+                        <li><a href="medical.html">Medical</a></li>
+                        <li><a href="#">Criminology</a></li>
+                        <li><a href="#">Maintenance Assessment</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="login-page-wrapper">
+        <div class="auth-card" id="auth-card">
+            
+            <div id="login-section">
+                <h2 class="auth-title">Welcome Back</h2>
+                <p class="auth-subtitle">Access your AI-powered workspace.</p>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                    <div class="line"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Password" required>
+                    <div class="line"></div>
+                </div>
+                <div class="auth-options">
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                <button class="auth-btn">Log In</button>
+                <p class="toggle-text">New to creAIte? <span id="show-register">Register</span></p>
+            </div>
+
+            <div id="register-section" style="display: none; opacity: 0;">
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Enter your details to register.</p>
+                <div class="input-group">
+                    <input type="text" placeholder="Username" required>
+                    <div class="line"></div>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email Address" required>
+                    <div class="line"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Create Password" required>
+                    <div class="line"></div>
+                </div>
+                <button class="auth-btn">Register</button>
+                <p class="toggle-text">Already a member? <span id="show-login">Log In</span></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

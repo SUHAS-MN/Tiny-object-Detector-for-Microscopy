@@ -1,0 +1,10 @@
+{
+ "tabwidth" : 2,
+ "usetab": false,
+ "semi":true,
+ "singleQuote": false,
+ "trailingComma":"all",
+ "bracketspacing": true,
+ "arrowparens": "always"
+
+}
